@@ -7,88 +7,87 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 import apartmentImg from "@assets/generated_images/modern_high-rise_indian_apartment_interior.png";
-import keralaImg from "@assets/generated_images/traditional_kerala_style_house_exterior.png";
+import housingSocietyImg from "@assets/generated_images/middle_class_indian_housing_society_apartment_complex.png";
 import villaImg from "@assets/generated_images/modern_gated_community_villa_in_bangalore.png";
 
 const PROPERTIES = [
   {
     id: 1,
-    title: "Luxury Sea-View Apartment",
-    location: "Worli, Mumbai",
-    price: "₹4.5 Cr",
-    beds: 3,
-    baths: 3,
-    sqft: 1800,
-    image: apartmentImg,
+    title: "Affordable Family Apartment",
+    location: "Hinjewadi, Pune",
+    price: "₹65 Lakhs",
+    beds: 2,
+    baths: 2,
+    sqft: 950,
+    image: housingSocietyImg,
     type: "Apartment",
-    rating: 4.8,
-    tag: "High Appreciation"
+    rating: 4.5,
+    tag: "Great Value"
   },
   {
     id: 2,
-    title: "Traditional Heritage Villa",
-    location: "Fort Kochi, Kerala",
-    price: "₹2.2 Cr",
-    beds: 4,
-    baths: 4,
-    sqft: 3200,
-    image: keralaImg,
-    type: "Villa",
-    rating: 4.9,
-    tag: "Renovation Gem"
+    title: "Spacious 3BHK Flat",
+    location: "Noida Extension, NCR",
+    price: "₹85 Lakhs",
+    beds: 3,
+    baths: 2,
+    sqft: 1450,
+    image: housingSocietyImg,
+    type: "Apartment",
+    rating: 4.4,
+    tag: "Family Friendly"
   },
   {
     id: 3,
-    title: "Gated Community Villa",
-    location: "Whitefield, Bangalore",
-    price: "₹3.8 Cr",
-    beds: 4,
-    baths: 5,
-    sqft: 4500,
+    title: "Gated Community Row House",
+    location: "Sarjapur Road, Bangalore",
+    price: "₹1.2 Cr",
+    beds: 3,
+    baths: 3,
+    sqft: 1800,
     image: villaImg,
-    type: "Villa",
+    type: "Row House",
     rating: 4.7,
-    tag: "Move-in Ready"
+    tag: "Secure Living"
   },
   {
     id: 4,
     title: "Modern Suburban Home",
-    location: "Gachibowli, Hyderabad",
-    price: "₹1.9 Cr",
+    location: "Tambaram, Chennai",
+    price: "₹90 Lakhs",
     beds: 3,
     baths: 3,
-    sqft: 2400,
-    // Reusing an image for mockup purposes, normally would generate unique
-    image: villaImg, 
+    sqft: 1600,
+    image: housingSocietyImg, 
     type: "Independent House",
     rating: 4.6,
-    tag: "Family Friendly"
+    tag: "Upcoming Area"
   },
   {
     id: 5,
-    title: "City Center Penthouse",
-    location: "Connaught Place, New Delhi",
-    price: "₹6.5 Cr",
-    beds: 4,
-    baths: 4,
-    sqft: 3000,
+    title: "Resale Apartment",
+    location: "Dwarka, New Delhi",
+    price: "₹1.1 Cr",
+    beds: 3,
+    baths: 2,
+    sqft: 1300,
     image: apartmentImg,
-    type: "Penthouse",
-    rating: 4.9,
-    tag: "Premium"
+    type: "Apartment",
+    rating: 4.3,
+    tag: "Near Metro"
   },
   {
     id: 6,
-    title: "Riverside Cottage",
-    location: "North Goa",
-    price: "₹1.5 Cr",
+    title: "Budget Friendly Flat",
+    location: "Rajarhat, Kolkata",
+    price: "₹45 Lakhs",
     beds: 2,
-    baths: 2,
-    sqft: 1500,
-    image: keralaImg,
-    type: "Cottage",
-    rating: 4.5,
-    tag: "Vacation Home"
+    baths: 1,
+    sqft: 850,
+    image: housingSocietyImg,
+    type: "Apartment",
+    rating: 4.2,
+    tag: "First Home"
   }
 ];
 
@@ -105,16 +104,16 @@ export default function Properties() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-4">
-            Find Your Dream Home
+            Affordable Homes for Families
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Explore curated properties across India with high appreciation potential and renovation opportunities.
+            Find budget-friendly, high-quality homes in growing neighborhoods perfect for middle-class families.
           </p>
           
           <div className="max-w-md mx-auto relative">
             <MapPin className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
             <Input 
-              placeholder="Search by location (e.g., Mumbai, Bangalore)..." 
+              placeholder="Search by location (e.g., Pune, Noida)..." 
               className="pl-10 h-12 text-lg"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
