@@ -25,12 +25,13 @@ type Idea = {
   cost: "Low" | "Medium" | "High";
 };
 
-// Mock Initial Data
+// Mock Initial Data - SYNCED WITH BUDGET RECOMMENDATIONS
 const INITIAL_IDEAS: Idea[] = [
-  { id: 1, title: "Kitchen Modernization", category: "Interior", roi: 85, cost: "High" },
-  { id: 2, title: "Smart Thermostat", category: "Energy", roi: 70, cost: "Low" },
-  { id: 3, title: "Landscaping", category: "Exterior", roi: 105, cost: "Medium" },
-  { id: 4, title: "Neutral Paint", category: "Interior", roi: 110, cost: "Low" },
+  { id: 1, title: "Kitchen Cabinet Refinishing", category: "Interior", roi: 90, cost: "Low" },
+  { id: 2, title: "LED Lighting Upgrade", category: "Energy", roi: 85, cost: "Low" },
+  { id: 3, title: "Balcony / Indoor Garden", category: "Decor", roi: 75, cost: "Low" },
+  { id: 4, title: "Accent Wall (Texture Paint)", category: "Interior", roi: 95, cost: "Low" },
+  { id: 5, title: "Bathroom Fixture Update", category: "Interior", roi: 80, cost: "Low" },
 ];
 
 export default function Admin() {
@@ -121,6 +122,7 @@ export default function Admin() {
                         <SelectItem value="Exterior">Exterior</SelectItem>
                         <SelectItem value="Energy">Energy</SelectItem>
                         <SelectItem value="Smart Home">Smart Home</SelectItem>
+                        <SelectItem value="Decor">Decor</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

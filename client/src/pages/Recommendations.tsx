@@ -1,60 +1,84 @@
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { CheckCircle2, BarChart3, Home, Droplets, Zap, PaintBucket, Hammer, ArrowRight } from "lucide-react";
+import { CheckCircle2, BarChart3, Home, Droplets, Zap, PaintBucket, Hammer, ArrowRight, Lightbulb, Shield, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
-// Mock database of recommendations
+// Mock database of recommendations - BUDGET FRIENDLY FOCUSED
 const RECOMMENDATIONS_DB = [
   {
     id: 1,
-    title: "Kitchen Modernization",
+    title: "Kitchen Cabinet Refinishing",
     category: "Interior",
-    roi: 85,
-    cost: "High",
+    roi: 90,
+    cost: "Low",
     impact: "High",
-    description: "Update cabinets, install quartz countertops, and upgrade to energy-efficient appliances.",
+    description: "Instead of replacing, repaint existing cabinets and change handles for a modern look under ₹15,000.",
     icon: Hammer,
     color: "text-blue-500 bg-blue-50",
-    tags: ["resale", "comfort"]
+    tags: ["resale", "comfort", "budget"]
   },
   {
     id: 2,
-    title: "Smart Thermostat & Insulation",
+    title: "LED Lighting Upgrade",
     category: "Energy",
-    roi: 70,
+    roi: 85,
     cost: "Low",
     impact: "Medium",
-    description: "Install a learning thermostat and improve attic insulation to reduce HVAC costs by up to 20%.",
-    icon: Zap,
+    description: "Replace old tube lights with warm white LEDs and add strip lights under cabinets. Instant ambiance.",
+    icon: Lightbulb,
     color: "text-yellow-500 bg-yellow-50",
-    tags: ["energy", "comfort"]
+    tags: ["energy", "comfort", "budget"]
   },
   {
     id: 3,
-    title: "Xeriscaping / Landscaping",
-    category: "Exterior",
-    roi: 105,
-    cost: "Medium",
+    title: "Balcony / Indoor Garden",
+    category: "Decor",
+    roi: 75,
+    cost: "Low",
     impact: "High",
-    description: "Improve curb appeal with drought-resistant plants and modern hardscaping.",
-    icon: Droplets,
+    description: "Add vertical planters, Tulsi pot, and easy-maintenance plants like Snake Plant or Money Plant.",
+    icon: Sprout,
     color: "text-green-500 bg-green-50",
-    tags: ["resale", "rental"]
+    tags: ["comfort", "budget"]
   },
   {
     id: 4,
-    title: "Fresh Paint (Neutral Tones)",
+    title: "Accent Wall (Texture Paint)",
     category: "Interior",
-    roi: 110,
+    roi: 95,
     cost: "Low",
     impact: "High",
-    description: "Repaint walls with light, neutral colors like 'Agreeable Gray' or 'Alabaster' to brighten spaces.",
+    description: "Create a focal point in the living room using texture paint or stencils instead of expensive wallpaper.",
     icon: PaintBucket,
     color: "text-purple-500 bg-purple-50",
-    tags: ["resale", "rental", "comfort"]
+    tags: ["resale", "comfort", "budget"]
+  },
+  {
+    id: 5,
+    title: "Bathroom Fixture Update",
+    category: "Interior",
+    roi: 80,
+    cost: "Low",
+    impact: "Medium",
+    description: "Replace old plastic taps with chrome-finish faucets and a new showerhead. Huge visual upgrade.",
+    icon: Droplets,
+    color: "text-cyan-500 bg-cyan-50",
+    tags: ["resale", "budget"]
+  },
+  {
+    id: 6,
+    title: "Safety Door / Grill Paint",
+    category: "Exterior",
+    roi: 60,
+    cost: "Low",
+    impact: "Medium",
+    description: "Fresh coat of paint on window grills and the main safety door improves curb appeal and rust protection.",
+    icon: Shield,
+    color: "text-slate-500 bg-slate-50",
+    tags: ["security", "maintenance"]
   }
 ];
 
@@ -69,8 +93,9 @@ export default function Recommendations() {
   // Simple filter logic
   const recommendations = RECOMMENDATIONS_DB.filter(rec => {
     if (goal === "energy") return rec.category === "Energy" || rec.tags.includes("energy");
-    if (goal === "resale") return rec.roi > 80;
-    return true; // Show all for generic
+    // For budget requests, we show everything as the DB is now optimized for it, 
+    // but we could filter specifically for "Low" cost if we had mixed data.
+    return true; 
   });
 
   return (
@@ -78,39 +103,40 @@ export default function Recommendations() {
       <div className="container mx-auto px-4">
         <div className="mb-12 text-center">
           <Badge className="mb-4 bg-secondary text-secondary-foreground hover:bg-secondary/80">
-            Analysis Complete
+            Budget Analysis Complete
           </Badge>
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-4">
-            Tailored for your {propertyType} in {locationName}
+            Budget-Friendly Upgrades for your {propertyType}
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Based on your goal to <span className="font-medium text-foreground capitalize">{goal}</span>, we've identified these high-impact improvements.
+            We've curated high-impact, low-cost improvements specifically for Indian homes in {locationName}. 
+            Maximize value without breaking the bank.
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-12">
           <SummaryCard 
-            title="Estimated Value Increase" 
-            value="+12-15%" 
-            desc="Potential market value growth"
+            title="Value for Money" 
+            value="High" 
+            desc="Focus on DIY & Low Cost Materials"
             icon={<TrendingUpIcon className="text-emerald-500 w-6 h-6" />}
           />
           <SummaryCard 
-            title="Projected ROI" 
-            value="145%" 
-            desc="Average return on recommended updates"
+            title="Avg. Cost" 
+            value="< ₹50k" 
+            desc="Per major improvement"
             icon={<BarChart3 className="text-blue-500 w-6 h-6" />}
           />
           <SummaryCard 
-            title="Energy Savings" 
-            value="₹38,000/yr" 
-            desc="Estimated utility cost reduction"
+            title="Est. Savings" 
+            value="₹25,000" 
+            desc="By choosing smart alternatives"
             icon={<Zap className="text-yellow-500 w-6 h-6" />}
           />
         </div>
 
-        <h2 className="text-2xl font-bold text-primary mb-6">Top Recommendations</h2>
-        <div className="grid md:grid-cols-2 gap-6">
+        <h2 className="text-2xl font-bold text-primary mb-6">Top Budget Recommendations</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {recommendations.map((rec, idx) => (
             <RecommendationCard key={rec.id} data={rec} index={idx} />
           ))}
@@ -118,12 +144,12 @@ export default function Recommendations() {
 
         <div className="mt-16 bg-primary text-primary-foreground rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4">Ready to start your project?</h2>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4">Need a Handyman?</h2>
             <p className="mb-8 text-primary-foreground/80 max-w-xl mx-auto">
-              Connect with top-rated local contractors who specialize in these specific improvements.
+              Find reliable local workers for painting, electrical, and carpentry work at standard rates.
             </p>
             <Button size="lg" variant="secondary" className="font-bold">
-              Find Contractors
+              Find Local Workers
             </Button>
           </div>
           {/* Abstract decoration */}
@@ -160,25 +186,25 @@ function RecommendationCard({ data, index }: { data: any, index: number }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
     >
-      <Card className="h-full hover:shadow-lg transition-shadow border-l-4 border-l-secondary">
+      <Card className="h-full hover:shadow-lg transition-shadow border-l-4 border-l-secondary flex flex-col">
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
           <div className="space-y-1">
             <Badge variant="outline" className="mb-2">{data.category}</Badge>
-            <CardTitle className="text-xl">{data.title}</CardTitle>
+            <CardTitle className="text-lg leading-tight">{data.title}</CardTitle>
           </div>
-          <div className={`p-2 rounded-full ${data.color}`}>
+          <div className={`p-2 rounded-full ${data.color} shrink-0 ml-2`}>
             <Icon className="w-5 h-5" />
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex-1">
           <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
             {data.description}
           </p>
           
-          <div className="space-y-3">
+          <div className="space-y-3 mt-auto">
             <div>
               <div className="flex justify-between text-sm mb-1">
-                <span className="font-medium">ROI Potential</span>
+                <span className="font-medium">Value Impact</span>
                 <span className="text-secondary font-bold">{data.roi}%</span>
               </div>
               <Progress value={Math.min(data.roi, 100)} className="h-2 bg-muted" />
@@ -187,18 +213,14 @@ function RecommendationCard({ data, index }: { data: any, index: number }) {
             <div className="flex gap-4 text-sm">
                <div className="flex items-center gap-1">
                  <span className="text-muted-foreground">Cost:</span>
-                 <span className="font-medium">{data.cost}</span>
-               </div>
-               <div className="flex items-center gap-1">
-                 <span className="text-muted-foreground">Impact:</span>
-                 <span className="font-medium">{data.impact}</span>
+                 <span className="font-medium text-green-600">{data.cost}</span>
                </div>
             </div>
           </div>
         </CardContent>
         <CardFooter className="pt-0">
            <Button variant="ghost" className="w-full justify-between group hover:bg-secondary/10 hover:text-secondary-foreground">
-             View Details <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+             DIY Guide <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
            </Button>
         </CardFooter>
       </Card>
