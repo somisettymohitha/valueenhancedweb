@@ -11,6 +11,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/", label: "Home", icon: Home },
     { href: "/evaluate", label: "Evaluate Property", icon: Building2 },
+    { href: "/properties", label: "Find Homes", icon: Home }, // Added Find Homes
     { href: "/admin", label: "Admin", icon: LayoutDashboard },
   ];
 

@@ -103,7 +103,7 @@ export default function Recommendations() {
           />
           <SummaryCard 
             title="Energy Savings" 
-            value="$450/yr" 
+            value="₹38,000/yr" 
             desc="Estimated utility cost reduction"
             icon={<Zap className="text-yellow-500 w-6 h-6" />}
           />

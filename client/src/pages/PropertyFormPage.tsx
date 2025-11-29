@@ -139,11 +139,11 @@ export default function PropertyFormPage() {
                     name="budget"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Est. Renovation Budget</FormLabel>
+                        <FormLabel>Est. Renovation Budget (₹)</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <DollarSign className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input type="number" placeholder="15000" className="pl-9" {...field} />
+                            <span className="absolute left-3 top-3 h-4 w-4 text-muted-foreground flex items-center justify-center font-serif">₹</span>
+                            <Input type="number" placeholder="1000000" className="pl-9" {...field} />
                           </div>
                         </FormControl>
                         <FormMessage />

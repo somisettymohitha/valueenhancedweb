@@ -10,6 +10,7 @@ import Home from "@/pages/Home";
 import PropertyFormPage from "@/pages/PropertyFormPage";
 import Recommendations from "@/pages/Recommendations";
 import Admin from "@/pages/Admin";
+import Properties from "@/pages/Properties";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/evaluate" component={PropertyFormPage} />
         <Route path="/recommendations" component={Recommendations} />
+        <Route path="/properties" component={Properties} />
         <Route path="/admin" component={Admin} />
         <Route component={NotFound} />
       </Switch>
